@@ -1,0 +1,89 @@
+name: 'Predictr Market Basket Analysis'
+description: 'Create and manage Market Basket Analysis in Predictr.io with optional model fitting'
+author: 'predictr-io'
+
+branding:
+  icon: 'shopping-cart'
+  color: 'purple'
+
+inputs:
+  # Required parameters
+  api-key:
+    description: 'Predictr.io API key for authentication'
+    required: true
+
+  organisation:
+    description: 'Organisation name in Predictr.io'
+    required: true
+
+  api-endpoint:
+    description: 'Predictr.io API endpoint (e.g., api.predictr.io)'
+    required: false
+    default: 'api.predictr.io'
+
+  analysis-name:
+    description: 'Name for the MBA analysis (must be unique)'
+    required: true
+
+  connection-id:
+    description: 'Database connection ID in Predictr.io'
+    required: true
+
+  table-name:
+    description: 'Name of the table containing transaction data'
+    required: true
+
+  basket-identifier-column:
+    description: 'Column name that identifies baskets/transactions (e.g., transaction_id, order_id)'
+    required: true
+
+  item-identifier-column:
+    description: 'Column name that identifies items/products'
+    required: true
+
+  frequency-threshold:
+    description: 'Minimum support threshold for association rules (0.0-1.0, default: 0.01)'
+    required: false
+    default: '0.01'
+
+  # Optional parameters
+  schema-name:
+    description: 'Database schema name (if applicable)'
+    required: false
+
+  table-filter:
+    description: 'JSON array of filter conditions (e.g., [{"feature": "STORE_ID", "operator": "EQ", "value": "123"}])'
+    required: false
+
+  # Action behavior parameters
+  fail-if-exists:
+    description: 'Fail if analysis with same name already exists (default: false)'
+    required: false
+    default: 'false'
+
+  fit-model:
+    description: 'Immediately fit a model for the analysis (default: true)'
+    required: false
+    default: 'true'
+
+  model-build-infra:
+    description: 'Model build infrastructure: s (small), m (medium), l (large), xl, xxl (default: m)'
+    required: false
+    default: 'm'
+
+outputs:
+  analysis-id:
+    description: 'ID of the created or existing MBA analysis'
+
+  analysis-exists:
+    description: 'Whether the analysis already existed (true/false)'
+
+  model-id:
+    description: 'ID of the fitted model (if fit-model was true)'
+
+  rule-count:
+    description: 'Number of association rules discovered (if model was fitted)'
+
+runs:
+  using: 'node24'
+  main: 'dist/index.js'
